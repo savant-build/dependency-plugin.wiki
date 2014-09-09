@@ -1,11 +1,14 @@
 The Savant Dependency Management Plugin provides the ability to work with project dependencies. The features of the plugin are also the public methods of the plugin class so you can refer to the JavaDoc (https://inversoft.github.io/savant-dependency-plugin/index.html) for more information.
 
+**LATEST VERSION: 0.1.1**
+
+
 # Loading the Plugin
 
 Here is how you load this plugin:
 
 ```groovy
-dependency = loadPlugin(id: "org.savantbuild.plugin:dependency:0.1.0")
+dependency = loadPlugin(id: "org.savantbuild.plugin:dependency:0.1.1")
 ```
 
 
