@@ -1,6 +1,6 @@
 The Savant Dependency Management Plugin provides the ability to work with project dependencies. The features of the plugin are also the public methods of the plugin class so you can refer to the JavaDoc (https://inversoft.github.io/savant-dependency-plugin/index.html) for more information.
 
-**LATEST VERSION: 0.1.1**
+**LATEST VERSION: 0.2.0**
 
 
 # Loading the Plugin
@@ -8,7 +8,7 @@ The Savant Dependency Management Plugin provides the ability to work with projec
 Here is how you load this plugin:
 
 ```groovy
-dependency = loadPlugin(id: "org.savantbuild.plugin:dependency:0.1.1")
+dependency = loadPlugin(id: "org.savantbuild.plugin:dependency:0.2.0")
 ```
 
 
@@ -29,7 +29,7 @@ The **copy** method on the plugin allows you to copy dependencies to a directory
 Here is an example:
 
 ```groovy
-dependencyPlugin.copy(to: "build/distributions/lib") {
+dependency.copy(to: "build/distributions/lib") {
   dependencies(group: "compile", transitive: true, fetchSource: true, transitiveGroups: ["compile", "runtime"])
 }
 ```
@@ -46,7 +46,7 @@ Classpath classpath = dependency.classpath {
 }
 ```
 
-Once you have the Classpath object, you can convert it to a String or interate through the elements of the classpath.
+Once you have the Classpath object, you can convert it to a String or iterate through the elements of the classpath.
 
 ## Resolving
 
@@ -58,7 +58,7 @@ ResolvedArtifactGraph graph = dependency.resolve {
 }
 ```
 
-The **ResolvedArtifactGraph** instance is a graph that also contains the location of each artifact. You can use the graph to build Classpaths or iterate over the dependencies.
+The **ResolvedArtifactGraph** instance is a graph that also contains the location of each artifact file on disk. You can use the graph to build Classpaths or iterate over the dependencies.
 
 ## Integration Builds
 
@@ -66,4 +66,66 @@ The **integrate** method on the plugin performs an integration build of the proj
 
 ```groovy
 dependency.integrate()
+```
+
+After the project has published integration versions of its publications, other projects can use those versions to continue development. You can include integration dependencies for your project like this:
+
+```groovy
+project(...) {
+  dependencies {
+    group(name: "compile") {
+      dependency(id: "com.example:my-other-project:1.1-{integration}")
+    }
+  }
+}
+```
+
+## Listing Un-used Dependencies
+
+The **listUnusedDependencies** method on the plugin allows you to determine which of your project's direct dependencies might not be used anymore. This currently makes a good effort at figuring this out, but doesn't handle inheritance all that well. The best way to use this method is to call it and comment out un-used dependencies and try running all your tests.
+
+Here is how you can use this method:
+
+```groovy
+dependency.listUnusedDependencies()
+```
+
+This method takes these optional parameters as well:
+
+* mainBuildDirectory - the location of the output directory where the main .class files are compiled to. Defaults to **build/classes/main**
+* mainDependencyGroups - the dependency groups used during compilation of the main classes. Defaults to **["compile", "provided"]**
+* testBuildDirectory - the location of the output directory where the test .class files are compiled to. Defaults to **build/classes/test**
+* testDependencyGroups - the dependency groups used during compilation of the test classes. Defaults to **["test-compile"]**
+
+Here's how it is called with optional parameters:
+
+```groovy
+dependency.listUnusedDependencies(mainBuildDirectory: "build/output/main", mainDependencyGroups: ["compile"],
+    testBuildDirectory: "build/output/test", testDependencyGroups: ["test"])
+```
+
+## Finding a Single Dependency
+
+The **path** method on the plugin allows you to find the path on disk for a single dependency. Here is how you can use this method:
+
+```groovy
+Path path = dependency.path(id: "org.apache.commons:commons-collection:3.1", group: "compile")
+```
+
+This will return the location of the Commons Collection JAR file on disk. The **id** parameter is the dependency ID and the **group** parameter is the is the dependency group that the dependency is in.
+
+## Writing out Licenses
+
+One of the best features of the Dependency Plugin is the ability to output the licenses for all of your dependencies. This is extremely powerful for compliance purposes.
+
+The **writeLicenses** method on the plugin will output all of the license texts for all of your project's dependencies including transitive dependencies. Here is how you call this method:
+
+```groovy
+dependency.writeLicenses(to: "build/licenses")
+```
+
+This will output all of the license to the **build/licenses** directory. The output will look similar to the Savant repository structure. For example, the license text for the Commons Collection project will be output to the directory:
+
+```
+build/licenses/org/apache/commons/commons-collections/3.1/license-ApacheV2_0.txt
 ```
