@@ -22,7 +22,7 @@ dependencies(group: "compile", transitive: true, fetchSource: true, transitiveGr
 
 This **dependencies** block states that all of the project's **compile** dependencies should be included AND all of the transitive dependencies in the groups **compile** and **runtime** should also be included. Additionally, the source JAR for each of the dependencies should also be downloaded.
 
-## Copying Dependencies
+# Copying Dependencies
 
 The **copy** method on the plugin allows you to copy dependencies to a directory. You must specify a **to** directory and one or more **dependencies**.
 
@@ -36,7 +36,7 @@ dependency.copy(to: "build/distributions/lib") {
 
 This will copy all of the **compile** dependencies (and transitively their **compile** and **runtime** dependencies) to the **build/distributions/lib** directory.
 
-## Classpaths
+# Classpaths
 
 The **classpath** method on the plugin allows you to build a classpath from the project's dependencies. Here is an example of using this method:
 
@@ -48,7 +48,7 @@ Classpath classpath = dependency.classpath {
 
 Once you have the Classpath object, you can convert it to a String or iterate through the elements of the classpath.
 
-## Resolving
+# Resolving
 
 The **resolve** method on the plugin allows you to resolve the project's dependencies. Here is an example of using this method:
 
@@ -60,7 +60,7 @@ ResolvedArtifactGraph graph = dependency.resolve {
 
 The **ResolvedArtifactGraph** instance is a graph that also contains the location of each artifact file on disk. You can use the graph to build Classpaths or iterate over the dependencies.
 
-## Integration Builds
+# Integration Builds
 
 The **integrate** method on the plugin performs an integration build of the project. This uses the Publications that are defined in the build.savant build script and the publish part of the project's main Workflow. Here is an example of using this method:
 
@@ -80,7 +80,7 @@ project(...) {
 }
 ```
 
-## Listing Un-used Dependencies
+# Listing Un-used Dependencies
 
 The **listUnusedDependencies** method on the plugin allows you to determine which of your project's direct dependencies might not be used anymore. This currently makes a good effort at figuring this out, but doesn't handle inheritance all that well. The best way to use this method is to call it and comment out un-used dependencies and try running all your tests.
 
@@ -104,7 +104,7 @@ dependency.listUnusedDependencies(mainBuildDirectory: "build/output/main", mainD
     testBuildDirectory: "build/output/test", testDependencyGroups: ["test"])
 ```
 
-## Finding a Single Dependency
+# Finding a Single Dependency
 
 The **path** method on the plugin allows you to find the path on disk for a single dependency. Here is how you can use this method:
 
@@ -114,7 +114,7 @@ Path path = dependency.path(id: "org.apache.commons:commons-collection:3.1", gro
 
 This will return the location of the Commons Collection JAR file on disk. The **id** parameter is the dependency ID and the **group** parameter is the is the dependency group that the dependency is in.
 
-## Writing out Licenses
+# Writing out Licenses
 
 One of the best features of the Dependency Plugin is the ability to output the licenses for all of your dependencies. This is extremely powerful for compliance purposes.
 
