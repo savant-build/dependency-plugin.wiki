@@ -22,6 +22,15 @@ dependencies(group: "compile", transitive: true, fetchSource: true, transitiveGr
 
 This **dependencies** block states that all of the project's **compile** dependencies should be included AND all of the transitive dependencies in the groups **compile** and **runtime** should also be included. Additionally, the source JAR for each of the dependencies should also be downloaded.
 
+Here are the attributes for the dependencies definitions:
+
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| group | The dependency group to include | String | true |
+| transitive | Determines if transitive dependencies are included or not | boolean | true |
+| fetchSource | Determines if the source for the dependencies or downloaded or not | boolean | true |
+| transitiveGroups | The transitive dependency groups to fetch. This is only used if transitive is set to true | List\<String> | false |
+
 # Copying Dependencies
 
 The **copy** method on the plugin allows you to copy dependencies to a directory. You must specify a **to** directory and one or more **dependencies**.
@@ -92,10 +101,12 @@ dependency.listUnusedDependencies()
 
 This method takes these optional parameters as well:
 
-* mainBuildDirectory - the location of the output directory where the main .class files are compiled to. Defaults to **build/classes/main**
-* mainDependencyGroups - the dependency groups used during compilation of the main classes. Defaults to **["compile", "provided"]**
-* testBuildDirectory - the location of the output directory where the test .class files are compiled to. Defaults to **build/classes/test**
-* testDependencyGroups - the dependency groups used during compilation of the test classes. Defaults to **["test-compile"]**
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| mainBuildDirectory | The location of the output directory where the main .class files are compiled to. Defaults to **build/classes/main** | String or Path | false |
+| mainDependencyGroups | The dependency groups used during compilation of the main classes. Defaults to **["compile", "provided"]** | List\<String> | false |
+| testBuildDirectory | The location of the output directory where the test .class files are compiled to. Defaults to **build/classes/test** | String or Path | false |
+| testDependencyGroups | The dependency groups used during compilation of the test classes. Defaults to **["test-compile"]** | List\<String> | false |
 
 Here's how it is called with optional parameters:
 
@@ -106,19 +117,30 @@ dependency.listUnusedDependencies(mainBuildDirectory: "build/output/main", mainD
 
 # Finding a Single Dependency
 
-The **path** method on the plugin allows you to find the path on disk for a single dependency. Here is how you can use this method:
+The **path** method on the plugin allows you to find the path on disk for a single dependency. Here are the parameters to this method:
+
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| id | The dependency ID for the single dependency to find the file for | String | true |
+| group | The is the dependency group that the dependency is in | String | true |
+
+Here is how you can use this method:
 
 ```groovy
 Path path = dependency.path(id: "org.apache.commons:commons-collection:3.1", group: "compile")
 ```
 
-This will return the location of the Commons Collection JAR file on disk. The **id** parameter is the dependency ID and the **group** parameter is the is the dependency group that the dependency is in.
+This will return the location of the Commons Collection JAR file on disk.
 
 # Writing out Licenses
 
-One of the best features of the Dependency Plugin is the ability to output the licenses for all of your dependencies. This is extremely powerful for compliance purposes.
+One of the best features of the Dependency Plugin is the ability to output the licenses for all of your dependencies. This is extremely powerful for compliance purposes. The **writeLicenses** method on the plugin will output all of the license texts for all of your project's dependencies including transitive dependencies. Here are the attributes for this method:
 
-The **writeLicenses** method on the plugin will output all of the license texts for all of your project's dependencies including transitive dependencies. Here is how you call this method:
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| to | The directory to write the licenses to. | String or Path | true |
+
+Here is how you call this method:
 
 ```groovy
 dependency.writeLicenses(to: "build/licenses")
