@@ -136,6 +136,16 @@ Path path = dependency.path(id: "org.apache.commons:commons-collection:3.1", gro
 
 This will return the location of the Commons Collection JAR file on disk.
 
+## Printing the Dependency Tree
+
+The **printFull** method on the plugin allows you to output the dependencies of your project in an ascii tree to the console. This method does not take any parameters.
+
+Here is how you can use this method:
+
+```groovy
+dependency.printFull()
+```
+
 ## Writing out Licenses
 
 One of the best features of the Dependency Plugin is the ability to output the licenses for all of your dependencies. This is extremely powerful for compliance purposes. The **writeLicenses** method on the plugin will output all of the license texts for all of your project's dependencies including transitive dependencies. Here are the attributes for this method:
