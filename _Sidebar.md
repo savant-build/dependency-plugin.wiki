@@ -1,5 +1,5 @@
 ### Main Docs
 
 * [[Home]]
-* [JavaDoc](https://inversoft.github.io/savant-dependency-plugin/index.html)
+* [JavaDoc](http://www.inversoft.org/savant-dependency-plugin/)
 * [Main Savant Build Docs](https://github.com/inversoft/savant-core/wiki)
